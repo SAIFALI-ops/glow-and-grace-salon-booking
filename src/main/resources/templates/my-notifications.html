@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Notifications | Glow & Grace</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #faf7f2;
+            color: #49372d;
+            font-family: Arial, sans-serif;
+        }
+
+        .page-header {
+            background: #49372d;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .notification-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-left: 5px solid #e4c4a6;
+        }
+
+        .notification-unread {
+            background: #fffaf3;
+            border-left-color: #49372d;
+        }
+
+        .notification-read {
+            opacity: 0.8;
+        }
+
+        .notification-time {
+            color: #8b8179;
+            font-size: 13px;
+        }
+
+        .btn-dark {
+            background: #49372d;
+            border-color: #49372d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h1><i class="bi bi-bell"></i> My Notifications</h1>
+        <p class="mb-0">Stay updated with your salon appointments</p>
+    </header>
+
+    <main class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h4 class="mb-1">Notifications</h4>
+
+                <span class="text-muted">
+                    Unread:
+                    <strong th:text="${unreadCount}">0</strong>
+                </span>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <form th:if="${unreadCount >
+    <input type="hidden" name="_csrf" th:value="${_csrfToken}"> 0}"
+                      th:action="@{/notifications/read-all}"
+                      method="post">
+
+                    <button type="submit" class="btn btn-dark btn-sm">
+                        <i class="bi bi-check2-all"></i>
+                        Mark All as Read
+                    </button>
+
+                </form>
+
+                <a th:href="@{/my-appointments}"
+                   class="btn btn-outline-dark btn-sm">
+                    My Appointments
+                </a>
+
+            </div>
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+        <div th:if="${#lists.isEmpty(notifications)}"
+             class="text-center py-5">
+
+            <i class="bi bi-bell-slash fs-1 text-secondary"></i>
+
+            <h5 class="mt-3">No notifications yet</h5>
+
+            <p class="text-muted">
+                Your appointment updates will appear here.
+            </p>
+
+        </div>
+
+        <div th:each="notification : ${notifications}"
+             class="notification-card"
+             th:classappend="${notification.readStatus} ? ' notification-read' : ' notification-unread'">
+
+            <div class="d-flex justify-content-between align-items-start">
+
+                <div class="me-3">
+
+                    <div class="d-flex align-items-center gap-2 mb-2">
+
+                        <i class="bi bi-bell-fill"></i>
+
+                        <strong th:text="${notification.type}">
+                            BOOKING
+                        </strong>
+
+                        <span th:if="${!notification.readStatus}"
+                              class="badge bg-dark">
+                            NEW
+                        </span>
+
+                    </div>
+
+                    <p class="mb-2"
+                       th:text="${notification.message}">
+                        Notification message
+                    </p>
+
+                    <div class="notification-time">
+
+                        <i class="bi bi-clock"></i>
+
+                        <span th:text="${#temporals.format(notification.createdAt, 'dd MMM yyyy, hh:mm a')}">
+                            Date and time
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <form th:if="${!notification.readStatus}"
+                      th:action="@{/notifications/{id}/read(id=${notification.id})}"
+                      method="post">
+    <input type="hidden" name="_csrf" th:value="${_csrfToken}">
+
+                    <button type="submit"
+                            class="btn btn-outline-dark btn-sm">
+                        Mark Read
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a th:href="@{/}" class="btn btn-outline-dark">
+                <i class="bi bi-house"></i>
+                Back to Home
+            </a>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #292522;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    background: #eee6dc;
+    padding: 70px 0;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.subtitle {
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #987653;
+}
+
+.section-padding {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.service-card,
+.stylist-card {
+    background: #f7f3ee;
+    padding: 35px;
+    min-height: 180px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card a {
+    color: #765638;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.stylists-section {
+    background: #eee6dc;
+}
+
+footer {
+    background: #292522;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+}
